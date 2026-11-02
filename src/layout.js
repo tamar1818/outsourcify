@@ -124,13 +124,13 @@ function siteFooter(alts) {
   let h = '<footer class="ftr"><div class="container"><div class="ftr__top">'
     + '<div class="ftr__brand"><a href="' + e(C.urlPage("home")) + '" class="ftr__logo" aria-label="Outsourcify">' + logoLockup() + "</a>"
     + "<p>" + e(Ls(s.footer_text)) + "</p>" + (B.socialLinks("socials socials--dark") ? '<p class="ftr__follow">' + e(t("follow")) + "</p>" + B.socialLinks("socials socials--dark") : "") + "</div>";
-  h += '<div class="ftr__col"><h2 class="ftr__h">' + e(t("services")) + '</h2><ul role="list">'
-    + C.services().map((sv) => '<li><a href="' + e(C.urlService(sv)) + '">' + e(Ls(sv.title)) + "</a></li>").join("") + "</ul></div>";
+  // ბმულების სვეტები: დესკტოპზე ღია, მობილურზე — აკორდეონი (site.js ხურავს)
+  const accCol = (title, lis) => '<details class="ftr__col ftr__acc" open data-ftr-acc><summary><h2 class="ftr__h">' + e(title) + "</h2>" + icon("chevron-down") + '</summary><ul role="list">' + lis + "</ul></details>";
+  h += accCol(t("services"), C.services().map((sv) => '<li><a href="' + e(C.urlService(sv)) + '">' + e(Ls(sv.title)) + "</a></li>").join(""));
   for (const [menu, titleKey] of [["footer_company", "footer_company_title"], ["footer_legal", "footer_legal_title"]]) {
     const items = menuItems(menu);
     if (!items.length) continue;
-    h += '<div class="ftr__col"><h2 class="ftr__h">' + e(Ls(menus[titleKey])) + '</h2><ul role="list">'
-      + items.map((m) => '<li><a href="' + e(C.linkUrl(String(m.link || ""))) + '">' + e(Ls(m.label)) + "</a></li>").join("") + "</ul></div>";
+    h += accCol(Ls(menus[titleKey]), items.map((m) => '<li><a href="' + e(C.linkUrl(String(m.link || ""))) + '">' + e(Ls(m.label)) + "</a></li>").join(""));
   }
   h += '<div class="ftr__col ftr__contact"><h2 class="ftr__h">' + e(t("contacts")) + "</h2>" + B.contactMini();
   const addr = Ls(s.address);

@@ -112,6 +112,12 @@
   }
 
   /* FAQ: ერთის გახსნისას დანარჩენები იკეცება (ძველ ბრაუზერებშიც, სადაც <details name> არ მუშაობს) */
+  /* ფუტერი: მობილურზე სვეტები დაკეცილია, დესკტოპზე ყოველთვის ღია */
+  var ftrMq = window.matchMedia("(max-width: 760px)");
+  function ftrAcc() { $$("[data-ftr-acc]").forEach(function (d) { d.open = !ftrMq.matches; }); }
+  ftrAcc();
+  if (ftrMq.addEventListener) ftrMq.addEventListener("change", ftrAcc);
+
   $$("[data-accordion]").forEach(function (list) {
     list.addEventListener("toggle", function (ev) {
       var d = ev.target;

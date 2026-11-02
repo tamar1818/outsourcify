@@ -1265,3 +1265,24 @@ body.menu-open .hdr .burger span { background: var(--ink); }
 .drawer__quick a .ico { width: 18px; height: 18px; color: var(--navy); }
 .drawer__foot .lang { justify-self: stretch; display: grid; grid-template-columns: 1fr 1fr; }
 @media (prefers-reduced-motion: reduce) { .drawer__list > li { opacity: 1; transform: none; animation: none; } }
+
+/* ფუტერის სვეტები — დესკტოპზე ჩვეულებრივი სია, მობილურზე აკორდეონი */
+.ftr__acc > summary { list-style: none; cursor: default; pointer-events: none; }
+.ftr__acc > summary::-webkit-details-marker { display: none; }
+.ftr__acc > summary .ico { display: none; }
+@media (max-width: 760px) {
+  .ftr__top { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 28px; }
+  .ftr__brand { padding-bottom: 28px; }
+  .ftr__acc { border-top: 1px solid rgba(255, 255, 255, .1); }
+  .ftr__acc > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+  .ftr__acc > summary .ftr__h { margin: 0; }
+  .ftr__acc > summary .ico { display: block; width: 20px; height: 20px; flex: none; color: rgba(255, 255, 255, .6); transition: transform .25s; }
+  .ftr__acc[open] > summary .ico { transform: rotate(180deg); }
+  .ftr__acc ul { gap: 12px; padding: 0 0 20px; }
+  .ftr__contact { grid-column: auto; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .1); }
+}
+/* დესკტოპზე სერვისები ორ სვეტად — ფუტერი აღარ იწელება */
+@media (min-width: 1141px) {
+  .ftr__top { grid-template-columns: minmax(0, 1.2fr) minmax(0, 2.1fr) minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.2fr); gap: 40px 28px; }
+  .ftr__acc:first-of-type ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+}
