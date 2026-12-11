@@ -61,7 +61,7 @@ export default function Login({ installed, setupEnabled, onDone }) {
         <h1>{installed ? "შესვლა" : "CMS-ის პირველი გაშვება"}</h1>
         <p className="muted">{installed ? "შედით მართვის პანელში. ახალ ადმინისტრატორებს ანგარიშს მოწვევის ბმულით უქმნის ადმინისტრატორი." : "შექმენით მთავარი ადმინისტრატორის (მფლობელის) ანგარიში"}</p>
         {err && <div className="alert alert--err" role="alert">{err}</div>}
-        {!installed && <label className="fld"><span className="fld__label">საიდუმლო გასაღები (ADMIN_SETUP_KEY)</span><input name="key" type="password" value={f.key} onChange={set("key")} required autoComplete="off" /></label>}
+        {!installed && <label className="fld"><span className="fld__label">საიდუმლო გასაღები (ADMIN_SETUP_KEY)</span><input name="setup-key" type="text" value={f.key} onChange={set("key")} required autoComplete="off" spellCheck={false} autoCapitalize="off" data-lpignore="true" data-1p-ignore /></label>}
         <label className="fld"><span className="fld__label">{installed ? "მომხმარებელი ან ელფოსტა" : "მომხმარებლის სახელი (ლათინურად)"}</span><input name="user" value={f.user} onChange={set("user")} required autoComplete="username" autoFocus /></label>
         <label className="fld"><span className="fld__label">პაროლი{installed ? "" : " (მინ. 10 სიმბოლო)"}</span><input name="password" type="password" value={f.password} onChange={set("password")} required minLength={installed ? undefined : 10} autoComplete={installed ? "current-password" : "new-password"} /></label>
         {!installed && <label className="fld"><span className="fld__label">გაიმეორეთ პაროლი</span><input name="password2" type="password" value={f.password2} onChange={set("password2")} required autoComplete="new-password" /></label>}

@@ -63,7 +63,7 @@ router.post("/setup", async (req, res) => {
   if (!key) return bad(res, "პირველი ანგარიშის შექმნა გამორთულია. ჰოსტინგის პარამეტრებში დაამატეთ ADMIN_SETUP_KEY (მინ. 12 სიმბოლო)", 403);
   const left = auth.lockedFor(req.ip);
   if (left > 0) return bad(res, "ბევრი მცდელობა. სცადეთ " + Math.ceil(left / 60000) + " წუთში", 429);
-  const given = String(req.body.key || "");
+  const given = String(req.body.key || "").trim(); // ჩასმისას გამოყოლილი ჰარი/ახალი ხაზი
   const a = crypto.createHash("sha256").update(given).digest();
   const b = crypto.createHash("sha256").update(key).digest();
   if (!crypto.timingSafeEqual(a, b)) {
